@@ -6,7 +6,7 @@ package models
 import (
 	"time"
 
-	"gopkg.in/square/go-jose.v2/jwt"
+	"github.com/go-jose/go-jose/v4/jwt"
 
 	"github.com/heavyai/webserver/internal/db_thrift_client/heavy"
 )

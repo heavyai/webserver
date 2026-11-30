@@ -7,8 +7,8 @@ import (
 	"errors"
 	"time"
 
-	"gopkg.in/square/go-jose.v2"
-	"gopkg.in/square/go-jose.v2/jwt"
+	"github.com/go-jose/go-jose/v4"
+	"github.com/go-jose/go-jose/v4/jwt"
 
 	"github.com/labstack/echo/v4"
 
@@ -54,7 +54,7 @@ func NewAuthToken(tokenConfig AuthTokenConfig) (newToken AuthToken, err error) {
 		MaxExpiry:       *jwt.NewNumericDate(maxSessionExpiry.UTC()),
 	}
 
-	rawJWT, err := builder.Claims(jwtClaims).CompactSerialize()
+	rawJWT, err := builder.Claims(jwtClaims).Serialize()
 	if err != nil {
 		return newToken, err
 	}
@@ -82,7 +82,11 @@ func NewAuthToken(tokenConfig AuthTokenConfig) (newToken AuthToken, err error) {
 
 // Validate - AuthToken Validation method
 func (token AuthToken) Validate(ctx echo.Context) (claims *ImmerseJWTClaims, sessionInfoRef *DBSessionInfo, validationErr error) {
-	object, err := jose.ParseEncrypted(string(token))
+	object, err := jose.ParseEncrypted(
+		string(token),
+		[]jose.KeyAlgorithm{jose.RSA_OAEP},
+		[]jose.ContentEncryption{jose.A256GCM},
+	)
 	if err != nil {
 		return nil, nil, errors.New("Not Authenticated: Not able to parse token")
 	}
@@ -93,7 +97,7 @@ func (token AuthToken) Validate(ctx echo.Context) (claims *ImmerseJWTClaims, ses
 	}
 
 	decryptedJWT := string(decryptedByteArray)
-	parsedJWT, err := jwt.ParseSigned(decryptedJWT)
+	parsedJWT, err := jwt.ParseSigned(decryptedJWT, []jose.SignatureAlgorithm{jose.PS256})
 	if err != nil {
 		return nil, nil, errors.New("Not Authenticated: token signature invalid")
 	}

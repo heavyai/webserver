@@ -7,7 +7,6 @@
     "MPL-2.0"
   ],
   "preapproved": [
-    "github.com/xi2/xz",
-    "gopkg.in/square/go-jose.v2"
+    "github.com/xi2/xz"
   ]
 }
