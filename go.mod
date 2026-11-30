@@ -8,7 +8,6 @@ require (
 	github.com/andrewseidl/viper v0.0.0-20191228040610-757ecc9b7b3e
 	github.com/apache/thrift v0.25.0
 	github.com/go-http-utils/headers v0.0.0-20181008091004-fed159eddc2a
-	github.com/go-jose/go-jose/v4 v4.1.9
 	github.com/google/uuid v1.4.0
 	github.com/gorilla/sessions v1.2.0
 	github.com/labstack/echo/v4 v4.16.6
@@ -16,6 +15,7 @@ require (
 	github.com/nu7hatch/gouuid v0.0.0-20131221200532-179d4d0c4d8d
 	github.com/sirupsen/logrus v1.8.3
 	github.com/spf13/pflag v1.0.5
+	gopkg.in/square/go-jose.v2 v2.3.1
 )
 
 require (
