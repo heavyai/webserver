@@ -8,7 +8,7 @@
 Application web server for HeavyDB client-side application integration
 
 ## Installation
-- Get Golang development environment up and running. >= v1.13
+- Get Golang development environment up and running. >= v1.27.4
 - Clone project into folder under $GOPATH
 - Run `./scripts/build.sh` in project root dir
 - Run `./build/heavy_web_server -b [Core root URL]`
