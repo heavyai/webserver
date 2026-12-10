@@ -34,6 +34,7 @@ import (
 )
 
 var (
+	// Enable holds the web server's feature flags.
 	Enable struct {
 		AllowAnyOrigin          bool
 		IQ                      bool
@@ -61,6 +62,7 @@ var (
 		StripXHeadersMiddleware bool
 		UltraSecureMode         bool
 	}
+	// HTTP holds the listener and TLS settings.
 	HTTP struct {
 		Addr              string
 		HTTPSRedirectPort int
@@ -69,11 +71,13 @@ var (
 		TLSConfig         tlsConfig
 		SecureACAOUri     string
 	}
+	// Jupyter holds the workspace and desktop proxy settings.
 	Jupyter struct {
 		JupyterPrefix string
 		JupyterURL    *url.URL
 		DesktopURL    *url.URL
 	}
+	// Paths holds filesystem locations and upstream service URLs.
 	Paths struct {
 		IQServiceURL      *url.URL
 		BackendURL        *url.URL
@@ -100,6 +104,7 @@ var (
 		GuidanceIQLogFile string
 		TranscriptionURL  *url.URL
 	}
+	// Session holds the session store, key, and timeout settings.
 	Session struct {
 		SessionStore    *sessions.CookieStore
 		SessionIDHeader string
@@ -108,6 +113,7 @@ var (
 		MaxTimeout      time.Duration
 		Durations       sessionTimeoutDurations
 	}
+	// Other holds the remaining web server settings.
 	Other struct {
 		AccessLog                      io.Writer
 		EncryptedCredentialsKey        string
@@ -131,6 +137,7 @@ var (
 		AdditionalFileUploadExtensions []string
 		InstanceConfig                 *gabs.Container
 	}
+	// Log is the web server's shared logger.
 	Log *logrus.Logger
 )
 

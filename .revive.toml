@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+enable-default-rules = true
+confidence = 0.8
+
+# Keep the existing golint baseline without requiring unrelated style rewrites.
+[rule.empty-block]
+Disabled = true
+
+[rule.indent-error-flow]
+Disabled = true
+
+[rule.package-comments]
+Disabled = true
+
+[rule.unused-parameter]
+Disabled = true
