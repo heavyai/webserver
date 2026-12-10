@@ -26,7 +26,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
         with:
+          # The copyright hook compares changes against the PR base branch.
           fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Install pre-commit
+        run: python -m pip install pre-commit==4.6.0
+
+      - name: Verify SPDX license headers
+        env:
+          # Check existing headers even when the files did not change.
+          RAPIDS_COPYRIGHT_FORCE_SPDX: '1'
+        run: pre-commit run verify-copyright --all-files --show-diff-on-failure
 
       - name: Set up Go
         uses: actions/setup-go@v6
