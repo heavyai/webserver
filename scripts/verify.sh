@@ -17,10 +17,10 @@ fi
 ##########################
 
 print_headline "Checking Formatting"
-GOIMPORTS_PATH="$(find_goimports)"
+GOIMPORTS_TOOL="golang.org/x/tools/cmd/goimports@v0.53.0"
 SRC_FILES="$(find_src_files)"
 
-GOIMPORTS_OUTPUT="$($GOIMPORTS_PATH -l -local 'github.com/heavyai/webserver' $SRC_FILES)"
+GOIMPORTS_OUTPUT="$(go run "$GOIMPORTS_TOOL" -l -local 'github.com/heavyai/webserver' $SRC_FILES)"
 
 if [[ -z $GOIMPORTS_OUTPUT ]]; then
   echo "...no formatting problems found"
@@ -31,9 +31,9 @@ else
   echo "$GOIMPORTS_OUTPUT"
   echo
   echo "Run the following command to see the incorrect formatting:"
-  echo "  goimports -d -local 'github.com/heavyai/webserver' <filename>"
+  echo "  go run $GOIMPORTS_TOOL -d -local 'github.com/heavyai/webserver' <filename>"
   echo "Run the following command to automatically fix the file:"
-  echo "  goimports -w -local 'github.com/heavyai/webserver' <filename>"
+  echo "  go run $GOIMPORTS_TOOL -w -local 'github.com/heavyai/webserver' <filename>"
   exit 2
 fi
 
@@ -43,10 +43,9 @@ fi
 ##########################
 
 print_headline "Checking Linting"
-GOLINT_PATH="$(find_golint)"
-SRC_DIRS="./cmd/... ./handlers/... ./middlewares/... ./models/... ./internal/constants/... ./internal/util/..."
 
-if ! $GOLINT_PATH -set_exit_status $SRC_DIRS; then
+if ! go run github.com/mgechev/revive@v1.17.1 -config .revive.toml -set_exit_status \
+  -exclude './internal/db_thrift_client/...' -exclude './archive/...' ./...; then
   echo
   echo "!!! Linting error detected. Exiting."
   exit 10
