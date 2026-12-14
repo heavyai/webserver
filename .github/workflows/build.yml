@@ -1,20 +1,68 @@
-name: Build
+name: CI
+
 on:
   push:
     branches:
-      - master
-  # pull_request:
-  #   types: [opened, synchronize, reopened]
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Only PR runs share a group; each push or manual run gets its own result.
+  group: ci-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  sonarcloud:
-    name: SonarCloud
+  validate:
+    name: Validate
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+
     steps:
-      - uses: actions/checkout@v2
+      - name: Checkout
+        uses: actions/checkout@v5
         with:
-          fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
-      - name: SonarCloud Scan
-        uses: SonarSource/sonarcloud-github-action@master
+          # The copyright hook compares changes against the PR base branch.
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Install pre-commit
+        run: python -m pip install pre-commit==4.6.0
+
+      - name: Verify SPDX license headers
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          # Check existing headers even when the files did not change.
+          RAPIDS_COPYRIGHT_FORCE_SPDX: '1'
+        run: pre-commit run verify-copyright --all-files --show-diff-on-failure
+
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Verify module files
+        run: |
+          go mod tidy -diff
+          go mod verify
+
+      - name: Verify formatting and linting
+        run: ./scripts/verify.sh
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test -race ./...
+
+      - name: Build all platforms
+        run: ./scripts/build-all.sh

@@ -33,17 +33,8 @@ find_gotool() {
     echo "$TOOL_PATH"
 }
 
-# Prints the path to the `goimports` tool, installing it first if necessary
-function find_goimports() {
-    find_gotool "golang.org/x/tools/cmd/goimports"
-}
-
 function find_golicense() {
     find_gotool "github.com/heavyai/golicense"
-}
-
-function find_golint() {
-    find_gotool "golang.org/x/lint/golint"
 }
 
 
