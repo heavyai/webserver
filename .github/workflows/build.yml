@@ -45,7 +45,7 @@ jobs:
         run: pre-commit run verify-copyright --all-files --show-diff-on-failure
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
           cache: true
