@@ -4,18 +4,18 @@ go 1.27.5
 
 require (
 	github.com/Jeffail/gabs v1.4.0
-	github.com/Jeffail/gabs/v2 v2.1.0
+	github.com/Jeffail/gabs/v2 v2.7.0
 	github.com/andrewseidl/viper v0.0.0-20191228040610-757ecc9b7b3e
 	github.com/apache/thrift v0.25.0
 	github.com/go-http-utils/headers v0.0.0-20181008091004-fed159eddc2a
-	github.com/google/uuid v1.4.0
-	github.com/gorilla/sessions v1.2.0
+	github.com/google/uuid v1.6.0
+	github.com/gorilla/sessions v1.4.0
 	github.com/labstack/echo/v4 v4.16.6
 	github.com/mholt/archives v0.1.5
 	github.com/nu7hatch/gouuid v0.0.0-20131221200532-179d4d0c4d8d
-	github.com/sirupsen/logrus v1.8.3
-	github.com/spf13/pflag v1.0.5
-	gopkg.in/square/go-jose.v2 v2.3.1
+	github.com/sirupsen/logrus v1.10.2
+	github.com/spf13/pflag v1.1.0
+	gopkg.in/square/go-jose.v2 v2.6.0
 )
 
 require (
@@ -25,7 +25,7 @@ require (
 	github.com/bodgit/sevenzip v1.6.1 // indirect
 	github.com/bodgit/windows v1.0.1 // indirect
 	github.com/dsnet/compress v0.0.2-0.20230904184137-39efe44ab707 // indirect
-	github.com/gorilla/securecookie v1.1.1 // indirect
+	github.com/gorilla/securecookie v1.1.2 // indirect
 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
 	github.com/klauspost/compress v1.20.5 // indirect
 	github.com/klauspost/pgzip v1.2.6 // indirect
